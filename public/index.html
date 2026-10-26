@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-theme-pref="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mayor Badges</title>
+    <script>
+      (function () {
+        var pref = "system";
+        try { pref = localStorage.getItem("mayor-theme") || "system"; } catch {}
+        if (pref !== "dark" && pref !== "light" && pref !== "system") pref = "system";
+        var resolved =
+          pref === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : pref;
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-pref", pref);
+      })();
+    </script>
+    <link rel="icon" href="/assets/mayor.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="mobile-bar" id="mobile-bar">
+      <div class="mobile-brand">
+        <img class="brand-logo" src="/assets/mayor.png" alt="Mayor Cloud" />
+        <strong>Mayor Badges</strong>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" data-i18n-aria="openMenu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="drawer-head">
+        <div class="sidebar-brand">
+          <img class="brand-logo" src="/assets/mayor.png" alt="Mayor Cloud" />
+          <div>
+            <strong>Mayor Badges</strong>
+          </div>
+        </div>
+        <button type="button" class="nav-close-btn" id="nav-close-btn" aria-label="Close menu" data-i18n-aria="closeMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sections" data-i18n-aria="sections">
+        <a class="nav-item active" data-section="overview" href="/overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          <span data-i18n="overview">Overview</span>
+        </a>
+        <a class="nav-item" data-section="games" href="/games">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V9h2v2h2v2h-2v2H8v-2H6v-2h2zm7.5-1.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.5 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM6.5 5C3.46 5 1 7.46 1 10.5S3.46 16 6.5 16H8l1.5 3h5L16 16h1.5c3.04 0 5.5-2.46 5.5-5.5S20.54 5 17.5 5h-11z"/></svg>
+          <span data-i18n="games">Games</span>
+        </a>
+        <a class="nav-item" data-section="stream" href="/stream">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12a2 2 0 0 1 2 2v1.5l3-2v9l-3-2V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm3 10h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"/></svg>
+          <span data-i18n="stream">Stream</span>
+        </a>
+        <a class="nav-item" data-section="history" href="/history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.45 5H7.1A5.5 5.5 0 1 0 12 6.5V9l4-3.5L12 2v2zm-1 4h2v4.2l3 1.8-.9 1.5L11 13V8z"/></svg>
+          <span data-i18n="history">History</span>
+        </a>
+        <a class="nav-item" data-section="logs" href="/logs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4V5zm0 6h10v2H4v-2zm0 6h16v2H4v-2zm13-7 4 3-4 3v-6z"/></svg>
+          <span data-i18n="logs">Logs</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-menu" id="user-menu" data-view="root">
+          <button
+            type="button"
+            class="user-menu-btn"
+            id="user-menu-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <img class="user-avatar" id="user-avatar" alt="" hidden />
+            <span class="user-avatar-fallback" id="user-avatar-fallback">?</span>
+            <span class="user-menu-name" id="user-menu-name">—</span>
+            <svg class="user-menu-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="user-menu-panel" id="user-menu-panel">
+            <div class="user-view" data-user-view="root">
+              <button type="button" class="user-menu-item" id="language-menu-btn" data-open-view="language" aria-controls="language-options" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="language">
+                <img class="lang-flag" id="language-current-flag" src="/assets/flags/en.svg" alt="" width="24" height="16" />
+                <span id="language-current">English</span>
+                <svg class="user-menu-go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="user-menu-item" data-open-view="theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <span><span data-i18n="theme">Theme</span></span>
+                <svg class="user-menu-go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="user-view" data-user-view="language">
+              <button type="button" class="user-menu-back" data-open-view="root" data-return-focus="language-menu-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                <span data-i18n="back">Back</span>
+              </button>
+              <div id="language-options" class="language-options" role="listbox" aria-label="Language" data-i18n-aria="language"></div>
+            </div>
+            <div class="user-view" data-user-view="theme">
+              <button type="button" class="user-menu-back" data-open-view="root">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                <span><span data-i18n="back">Back</span></span>
+              </button>
+              <button type="button" class="user-menu-item theme-choice" data-theme-set="system">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span><span data-i18n="system">System</span></span>
+              </button>
+              <button type="button" class="user-menu-item theme-choice" data-theme-set="dark">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                <span><span data-i18n="dark">Dark</span></span>
+              </button>
+              <button type="button" class="user-menu-item theme-choice" data-theme-set="light">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <span><span data-i18n="light">Light</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <h1 id="page-title"><span data-i18n="overview">Overview</span></h1>
+      </header>
+
+      <p class="banner" id="cookie-banner" hidden>
+        <span data-i18n="cookieMissing">CF_CLEARANCE is missing in .env. Telemetry actions are unavailable.</span>
+      </p>
+
+      <section class="section active" id="section-overview">
+        <p class="muted" data-i18n="progressNote">Local request totals; these are not verified Discord badges.</p>
+        <div class="stats">
+          <article>
+            <span class="stat-n" id="stat-games">0</span>
+            <span class="stat-l"><span data-i18n="gamesSent">games claimed</span></span>
+          </article>
+          <article>
+            <span class="stat-n" id="stat-ghours">0</span>
+            <span class="stat-l"><span data-i18n="gameHours">game hours</span></span>
+          </article>
+          <article>
+            <span class="stat-n" id="stat-shours">0</span>
+            <span class="stat-l"><span data-i18n="streamHours">stream hours</span></span>
+          </article>
+          <article>
+            <span class="stat-n" id="stat-catalog">0</span>
+            <span class="stat-l"><span data-i18n="catalogTitles">catalog titles</span></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="section-games">
+        <form class="card form" id="form-games">
+          <h2><span data-i18n="claimGames">Claim games</span></h2>
+          <p class="muted"><span data-i18n="gamesDescription">Game Time + Variety via science telemetry.</span></p>
+          <div class="field-row">
+            <label>
+              <span data-i18n="count">Count</span>
+              <input name="count" max="100000" type="number" min="1" placeholder="all" data-i18n-placeholder="all" />
+            </label>
+            <label>
+              <span data-i18n="hoursPerGame">Hours per game</span>
+              <input name="hours" max="100000" type="number" min="0.1" step="0.1" value="1" />
+            </label>
+          </div>
+          <button type="submit"><span data-i18n="claimGames">Claim games</span></button>
+        </form>
+      </section>
+
+      <section class="section" id="section-stream">
+        <div class="stack">
+          <form class="card form" id="form-stream">
+            <h2><span data-i18n="claimStream">Claim stream hours</span></h2>
+            <p class="muted"><span data-i18n="streamDescription">Science telemetry only — does not unlock the Streaming badge.</span></p>
+            <div class="field-row">
+              <label>
+                <span data-i18n="hours">Hours</span>
+                <input name="hours" max="100000" type="number" min="1" value="5000" />
+              </label>
+              <label>
+                <span data-i18n="strategy">Strategy</span>
+                <div class="select" data-select>
+                  <input type="hidden" name="strategy" value="chunks" />
+                  <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="select-label"><span data-i18n="chunks">Chunks</span></span>
+                    <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="select-panel" role="listbox">
+                    <button type="button" class="select-option is-active" role="option" data-value="chunks" aria-selected="true"><span data-i18n="chunks">Chunks</span></button>
+                    <button type="button" class="select-option" role="option" data-value="single" aria-selected="false"><span data-i18n="single">Single</span></button>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                <span data-i18n="guildId">Guild id</span>
+                <input name="guildId" pattern="[0-9]{17,20}" type="text" autocomplete="off" />
+              </label>
+              <label>
+                <span data-i18n="channelId">Voice channel id</span>
+                <input name="channelId" pattern="[0-9]{17,20}" type="text" autocomplete="off" />
+              </label>
+            </div>
+            <button type="submit"><span data-i18n="claimStream">Claim stream hours</span></button>
+          </form>
+
+          <form class="card form" id="form-live">
+            <h2><span data-i18n="liveTitle">Go Live + viewer</span></h2>
+            <p class="muted"><span data-i18n="liveDescription">Gateway Go Live (voice + STREAM_CREATE) and VIEWER_TOKEN watches. Needs both accounts in the server.</span></p>
+            <div class="field-row">
+              <label>
+                <span data-i18n="guildId">Guild id</span>
+                <input name="guildId" pattern="[0-9]{17,20}" type="text" autocomplete="off" required />
+              </label>
+              <label>
+                <span data-i18n="channelId">Voice channel id</span>
+                <input name="channelId" pattern="[0-9]{17,20}" type="text" autocomplete="off" required />
+              </label>
+            </div>
+            <div class="row">
+              <button type="submit" id="btn-live-start"><span data-i18n="startLive">Start live</span></button>
+              <button type="button" class="ghost" id="btn-live-stop" disabled>
+                <span data-i18n="stop">Stop</span>
+              </button>
+            </div>
+            <p class="muted small" id="viewer-note"><span data-i18n="viewerUnknown">Viewer token: —</span></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-history">
+        <form class="card form" id="form-history">
+          <h2><span data-i18n="historyTitle">Stream history</span></h2>
+          <p class="muted"><span data-i18n="historyDescription">Multi-week historical stream sessions.</span></p>
+          <label>
+            <span data-i18n="cumulativeHours">Cumulative hours</span>
+            <input name="hours" max="100000" type="number" min="1" value="500" />
+          </label>
+          <button type="submit"><span data-i18n="sendHistory">Send history</span></button>
+        </form>
+      </section>
+
+      <section class="section" id="section-logs">
+        <div class="card log-card">
+          <div class="log-head">
+            <button type="button" class="ghost small" id="btn-clear-logs">
+              <span data-i18n="clear">Clear</span>
+            </button>
+          </div>
+          <div class="log-feed" id="log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <a
+          class="powered-by"
+          href="https://mayor-cloud.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="/assets/mayor.png" alt="" />
+          <span><span data-i18n="poweredBy">Powered by</span> <strong>Mayor Cloud</strong></span>
+        </a>
+      </footer>
+    </div>
+
+    <script src="/i18n.js"></script>
+    <script src="/theme.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

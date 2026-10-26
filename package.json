@@ -1,0 +1,27 @@
+{
+  "name": "discord-badges",
+  "version": "1.0.0",
+  "description": "Mayor Cloud Discord badge toolkit — Game Time, Game Variety, and Streaming with a local web panel.",
+  "author": "its-3mran",
+  "license": "MIT",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mayor-cloud",
+    "discord",
+    "badges",
+    "streaming",
+    "dashboard",
+    "i18n"
+  ],
+  "dependencies": {
+    "discord.js-selfbot-v13": "^3.7.1",
+    "dotenv": "^16.4.7"
+  }
+}
